@@ -236,7 +236,7 @@ First textured transfer budget (app shell gzip 270.7 KB + first WebP pair):
 | Pine | 270.7 KB | 157.2 KB | **427.9 KB** ✅ | 22.1 KB | 360.9 KB (352 KiB) |
 | Willow | 270.7 KB | 65.5 KB | **336.2 KB** ✅ | 113.8 KB | 221.7 KB (217 KiB) |
 
-> Shell bytes are `zlib` level 9 gzip sizes converted to decimal kB: `index.js` 899,453 B → 262,506 B (262.5 kB); CSS 16,512 B → 4,248 B; HTML 10,939 B → 3,938 B; total 270,692 B = 270.7 kB = 264.3 KiB. WebP files are already compressed and are not gzipped again. On a real CDN, serve `.webp` with long-lived immutable caching (hashed filenames) and `index.html` with `no-cache`.
+> Shell bytes are `zlib` level 9 gzip sizes converted to decimal kB: `index.js` 899,453 B → 262,520 B (262.5 kB); CSS 16,512 B → 4,248 B; HTML 10,939 B → 3,937 B; total 270,705 B = 270.7 kB = 264.3 KiB. WebP files are already compressed and are not gzipped again. On a real CDN, serve `.webp` with long-lived immutable caching (hashed filenames) and `index.html` with `no-cache`.
 
 ### KTX2 (optional, unverified)
 
@@ -316,11 +316,11 @@ Environment: Node v24.22.0 / npm 11.19.1 on Windows; Chromium captures on an NVI
 
 | Artifact | Raw | gzip |
 | --- | --- | --- |
-| `apps/studio/dist/assets/index-*.js` (includes Three.js) | 899,453 B (899.45 kB) | 262,506 B (262.5 kB / 256.4 KiB) |
+| `apps/studio/dist/assets/index-*.js` (includes Three.js) | 899,453 B (899.45 kB) | 262,520 B (262.5 kB / 256.4 KiB) |
 | `apps/studio/dist/assets/style-*.css` | 16,512 B | 4,248 B |
-| `apps/studio/dist/index.html` | 10,939 B | 3,938 B |
-| **App shell total** | — | **270,692 B (270.7 kB / 264.3 KiB)** |
-| `dist-single/index.html` (inlines JS, CSS, 12 WebP files, favicon) | 2,507,603 B (2.51 MB / 2.39 MiB) | 1,462,253 B (1.46 MB / 1.39 MiB) |
+| `apps/studio/dist/index.html` | 10,939 B | 3,937 B |
+| **App shell total** | — | **270,705 B (270.7 kB / 264.3 KiB)** |
+| `dist-single/index.html` (inlines JS, CSS, 12 WebP files, favicon) | 2,507,603 B (2.51 MB / 2.39 MiB) | 1,462,257 B (1.46 MB / 1.39 MiB) |
 | Original single-file demo (for reference) | 11,155,715 B | — |
 
 **Generation timing:**

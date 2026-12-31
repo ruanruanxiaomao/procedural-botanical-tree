@@ -236,7 +236,7 @@ tree.dispose();
 | 松树 | 270.7 KB | 157.2 KB | **427.9 KB** ✅ | 22.1 KB | 360.9 KB（352 KiB） |
 | 垂柳 | 270.7 KB | 65.5 KB | **336.2 KB** ✅ | 113.8 KB | 221.7 KB（217 KiB） |
 
-> 外壳按 `zlib` level 9 的 gzip 字节数换算为十进制 kB：`index.js` 899,453 B → 262,506 B（262.5 kB）；CSS 16,512 B → 4,248 B；HTML 10,939 B → 3,938 B；合计 270,692 B = 270.7 kB = 264.3 KiB。WebP 已压缩，不再经 gzip。真实 CDN 上请为 `.webp` 设置长缓存（文件名带内容 Hash），为 `index.html` 设置 `no-cache`。
+> 外壳按 `zlib` level 9 的 gzip 字节数换算为十进制 kB：`index.js` 899,453 B → 262,520 B（262.5 kB）；CSS 16,512 B → 4,248 B；HTML 10,939 B → 3,937 B；合计 270,705 B = 270.7 kB = 264.3 KiB。WebP 已压缩，不再经 gzip。真实 CDN 上请为 `.webp` 设置长缓存（文件名带内容 Hash），为 `index.html` 设置 `no-cache`。
 
 ### KTX2（可选，未实测）
 
@@ -316,11 +316,11 @@ https://ruanruanxiaomao.github.io/procedural-botanical-tree/#t=v1.eyJ2ZXJzaW9uIj
 
 | 产物 | 原始 | gzip |
 | --- | --- | --- |
-| `apps/studio/dist/assets/index-*.js`（含 Three.js） | 899,453 B（899.45 kB） | 262,506 B（262.5 kB / 256.4 KiB） |
+| `apps/studio/dist/assets/index-*.js`（含 Three.js） | 899,453 B（899.45 kB） | 262,520 B（262.5 kB / 256.4 KiB） |
 | `apps/studio/dist/assets/style-*.css` | 16,512 B | 4,248 B |
-| `apps/studio/dist/index.html` | 10,939 B | 3,938 B |
-| **应用外壳合计** | — | **270,692 B（270.7 kB / 264.3 KiB）** |
-| `dist-single/index.html`（内联 JS、CSS、12 张 WebP 与图标） | 2,507,603 B（2.51 MB / 2.39 MiB） | 1,462,253 B（1.46 MB / 1.39 MiB） |
+| `apps/studio/dist/index.html` | 10,939 B | 3,937 B |
+| **应用外壳合计** | — | **270,705 B（270.7 kB / 264.3 KiB）** |
+| `dist-single/index.html`（内联 JS、CSS、12 张 WebP 与图标） | 2,507,603 B（2.51 MB / 2.39 MiB） | 1,462,257 B（1.46 MB / 1.39 MiB） |
 | 原始单文件 Demo（对照） | 11,155,715 B | — |
 
 **生成耗时：**
