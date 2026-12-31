@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arbor Atelier · 开源 3D 程序化树生成器 — Three.js Procedural Tree Studio</title>
+<meta name="description" content="Arbor Atelier（林木形态志）是一个 MIT 开源的程序化树生成器与 Three.js 3D 工作室：以种子确定性生成橡树、黑松、垂柳与枯树，支持黄金角叶序、趋光扭转、三级 LOD、Web Worker、按需 WebP 贴图、GLB/glTF 导出、URL 分享与离线单文件。">
+<meta name="keywords" content="procedural tree generator, Three.js, WebGL, glTF, GLB export, LOD, procedural vegetation, open source, TypeScript, 程序化树, 3D 树生成器, 开源">
+<meta name="author" content="ruanruanxiaomao">
+<meta name="theme-color" content="#101310">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://ruanruanxiaomao.github.io/procedural-botanical-tree/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Arbor Atelier">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:url" content="https://ruanruanxiaomao.github.io/procedural-botanical-tree/">
+<meta property="og:title" content="Arbor Atelier · 开源 3D 程序化树生成器 — Three.js Procedural Tree Studio">
+<meta property="og:description" content="以种子确定性生成橡树、黑松、垂柳与枯树：黄金角叶序、趋光扭转、三级 LOD、Web Worker、GLB/glTF 导出与按需 WebP 贴图。MIT 开源，在线即玩。">
+<meta property="og:image" content="https://ruanruanxiaomao.github.io/procedural-botanical-tree/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Arbor Atelier 黄金午后光照下的程序化橡树">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Arbor Atelier · 开源 3D 程序化树生成器">
+<meta name="twitter:description" content="Three.js 程序化树：确定性生成、三级 LOD、Web Worker、GLB 导出、按需 WebP。MIT 开源。">
+<meta name="twitter:image" content="https://ruanruanxiaomao.github.io/procedural-botanical-tree/og-cover.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%23101310'/%3E%3Cpath d='M12 20V8M12 12.5c0-3.4 2.6-6.1 6.2-6.1 0 3.6-2.6 6.1-6.2 6.1ZM12 16c0-2.8-2.1-5-5.2-5 0 3 2.1 5 5.2 5Z' fill='none' stroke='%239BB896' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Arbor Atelier",
+  "alternateName": ["林木形态志", "procedural-botanical-tree"],
+  "url": "https://ruanruanxiaomao.github.io/procedural-botanical-tree/",
+  "description": "Open-source procedural tree generator and Three.js studio: deterministic seed-based trees with Da Vinci pipe-model branches, golden-angle phyllotaxis, phototropic leaf twist, three LOD levels, Web Worker generation, lazy WebP textures, GLB/glTF export and URL-hash sharing.",
+  "applicationCategory": "DeveloperApplication",
+  "applicationSubCategory": "3D procedural content generator",
+  "operatingSystem": "Web browser (WebGL 2)",
+  "browserRequirements": "Requires WebGL 2",
+  "softwareVersion": "1.0.0",
+  "license": "https://opensource.org/licenses/MIT",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "codeRepository": "https://github.com/ruanruanxiaomao/procedural-botanical-tree",
+  "programmingLanguage": ["TypeScript", "GLSL"],
+  "runtimeEngine": "Three.js 0.160",
+  "screenshot": "https://ruanruanxiaomao.github.io/procedural-botanical-tree/og-cover.jpg",
+  "featureList": [
+    "Deterministic seed-based procedural trees (oak, pine, willow, snag)",
+    "Da Vinci pipe-model branching and golden-angle phyllotaxis",
+    "Phototropic leaf orientation and parallel-transport bark frames",
+    "Three LOD levels (full, half, crossed alpha impostor)",
+    "GLB/glTF export in compat and EXT_mesh_gpu_instancing modes",
+    "Web Worker generation with inline worker fallback",
+    "Lazy-loaded WebP textures with procedural fallback",
+    "Adaptive quality tiers (DPR, shadow map, PCSS/PCF)",
+    "URL-hash sharing and JSON genome presets",
+    "MIT-licensed code and CC0 assets"
+  ]
+}
+</script>
+<script type="module" src="/src/main.ts"></script>
+</head>
+<body class="drawer-open">
+
+<div class="topbar" id="topbar">
+  <div class="brand">
+    <svg class="brand-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 21V8"/><path d="M12 12.5c0-3.4 2.6-6.1 6.2-6.1 0 3.6-2.6 6.1-6.2 6.1Z"/><path d="M12 16c0-2.8-2.1-5-5.2-5 0 3 2.1 5 5.2 5Z"/>
+    </svg>
+    <div class="brand-text">
+      <div class="brand-title">林木形态志<span class="brand-sub">Arbor Atelier</span></div>
+      <div class="brand-meta"><span id="sp-label">阔叶橡树</span><span class="sep"></span><span id="stats">准备中…</span></div>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button class="icon-btn" id="btn-share" type="button" title="复制分享链接 (URL Hash)" aria-label="复制分享链接">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13.5a4 4 0 0 0 5.7.2l3-3a4 4 0 0 0-5.7-5.7l-1.3 1.3"/><path d="M14 10.5a4 4 0 0 0-5.7-.2l-3 3a4 4 0 0 0 5.7 5.7l1.3-1.3"/></svg>
+    </button>
+    <button class="icon-btn" id="btn-glb" type="button" title="导出 GLB / 分享" aria-label="导出 GLB 与分享" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2 20 7.6v8.8L12 20.8 4 16.4V7.6L12 3.2Z"/><path d="M4.3 7.7 12 12l7.7-4.3M12 12v8.7"/></svg>
+    </button>
+    <button class="icon-btn" id="btn-clean" type="button" title="纯净预览 (H)" aria-label="纯净预览">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12s-3.5 6.5-9.5 6.5S2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.6"/></svg>
+    </button>
+    <button class="icon-btn" id="btn-shot" type="button" title="保存 PNG" aria-label="保存 PNG">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v11.5m0 0 4.2-4.2M12 15l-4.2-4.2M4 16.5v2.8c0 .7.5 1.2 1.2 1.2h13.6c.7 0 1.2-.5 1.2-1.2v-2.8"/></svg>
+    </button>
+    <button class="icon-btn on" id="btn-drawer" type="button" title="展开 / 收起参数面板" aria-label="展开或收起参数面板">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h8.5m4 0H20M4 12h3m4 0h9M4 17h10.5m4 0H20"/><circle cx="14.5" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="16.5" cy="17" r="2"/></svg>
+    </button>
+
+    <div class="export-pop" id="export-pop" aria-hidden="true" role="menu" aria-label="导出与分享">
+      <div class="export-title">Export · Share</div>
+      <button class="export-item" type="button" data-export="compat" role="menuitem">
+        <b>兼容 GLB · 合并烘焙</b><span>CPU 复现叶序 / 趋光扭转并合并 · Blender、Unity、Godot 直接打开</span>
+      </button>
+      <button class="export-item" type="button" data-export="instanced" role="menuitem">
+        <b>轻量 GLB · GPU 实例化</b><span>EXT_mesh_gpu_instancing · 体积约小 5 倍，适合游戏引擎</span>
+      </button>
+      <div class="export-div"></div>
+      <button class="export-item" type="button" data-export="json" role="menuitem">
+        <b>基因配置 JSON</b><span>完整参数 + 种子 · 可再次导入或纳入版本管理</span>
+      </button>
+      <button class="export-item" type="button" data-export="share" role="menuitem">
+        <b>复制分享链接</b><span>URL Hash 编码 · 他人打开即 1:1 复现同一棵树与镜头</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="dock" id="dock">
+  <div class="dock-species" id="dock-species"></div>
+  <span class="dock-div"></span>
+  <div class="dock-lights" id="dock-lights"></div>
+  <span class="dock-div"></span>
+  <button class="dock-regen" id="btn-seed" type="button" title="同一树种换一个随机种子">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 5v6h-6"/></svg>
+    <span>换一棵</span>
+  </button>
+</div>
+
+<aside class="drawer" id="drawer">
+  <div class="tabs" id="tabs">
+    <button class="tab active" type="button" data-tab="form">形态</button>
+    <button class="tab" type="button" data-tab="leaf">叶冠</button>
+    <button class="tab" type="button" data-tab="light">光影环境</button>
+    <button class="tab" type="button" data-tab="math">公式</button>
+  </div>
+  <div class="panel-body" id="panel-body"></div>
+  <div class="drawer-foot">
+    <div class="foot-row">
+      <button class="ghost-btn" id="btn-import" type="button" title="导入 .preset.json 基因配置">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M4 16.5v2.8c0 .7.5 1.2 1.2 1.2h13.6c.7 0 1.2-.5 1.2-1.2v-2.8"/></svg>
+        导入基因
+      </button>
+      <button class="ghost-btn" id="btn-reset" type="button" title="把当前树种的全部参数还原为预设默认值">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a8 8 0 1 0 2.3-6.3M4 5v6h6"/></svg>
+        重置当前树
+      </button>
+    </div>
+    <div class="quick-links">
+      <a href="https://github.com/ruanruanxiaomao/procedural-botanical-tree" id="link-github" target="_blank" rel="noopener" title="在 GitHub 查看源码与 Core API">GitHub · MIT</a>
+      <span>·</span>
+      <a href="?quality=high" title="锁定高画质（关闭自动降级）">锁定高画质</a>
+    </div>
+  </div>
+</aside>
+
+<div class="toast" id="toast">按 <kbd>H</kbd> 恢复界面</div>
+<input id="tex-files" type="file" accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp" multiple hidden>
+<input id="tex-dir" type="file" webkitdirectory hidden>
+<input id="preset-file" type="file" accept=".json,application/json" hidden>
+</body>
+</html>

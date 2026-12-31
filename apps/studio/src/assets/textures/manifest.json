@@ -1,0 +1,44 @@
+{
+  "bark_oak_albedo.webp": {
+    "source": "assets-src/textures/bark_oak_albedo.jpg",
+    "width": 1024,
+    "height": 1024,
+    "bytes": 227220,
+    "bytes512": 63246
+  },
+  "bark_pine_albedo.webp": {
+    "source": "assets-src/textures/bark_pine_albedo.jpg",
+    "width": 1024,
+    "height": 1024,
+    "bytes": 201952,
+    "bytes512": 62718
+  },
+  "bark_willow_albedo.webp": {
+    "source": "assets-src/textures/bark_willow_albedo.jpg",
+    "width": 1024,
+    "height": 1024,
+    "bytes": 191454,
+    "bytes512": 49678
+  },
+  "leaf_oak_atlas.webp": {
+    "source": "assets-src/textures/leaf_oak_atlas.png",
+    "width": 1024,
+    "height": 1024,
+    "bytes": 60474,
+    "bytes512": 30194
+  },
+  "leaf_pine_atlas.webp": {
+    "source": "assets-src/textures/leaf_pine_atlas.png",
+    "width": 704,
+    "height": 704,
+    "bytes": 158934,
+    "bytes512": 94448
+  },
+  "leaf_willow_atlas.webp": {
+    "source": "assets-src/textures/leaf_willow_atlas.png",
+    "width": 1024,
+    "height": 1024,
+    "bytes": 30286,
+    "bytes512": 15852
+  }
+}

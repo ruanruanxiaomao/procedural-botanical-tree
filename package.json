@@ -1,0 +1,64 @@
+{
+  "name": "procedural-botanical-tree",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Arbor Atelier — open-source procedural tree generator for Three.js: deterministic botanical trees, 3 LODs, GLB/glTF export, lazy WebP textures and a cinematic WebGL studio.",
+  "license": "MIT",
+  "author": "ruanruanxiaomao",
+  "homepage": "https://ruanruanxiaomao.github.io/procedural-botanical-tree/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ruanruanxiaomao/procedural-botanical-tree.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ruanruanxiaomao/procedural-botanical-tree/issues"
+  },
+  "keywords": [
+    "procedural-generation",
+    "procedural-tree",
+    "tree-generator",
+    "threejs",
+    "webgl",
+    "webgl2",
+    "gltf",
+    "glb",
+    "lod",
+    "level-of-detail",
+    "procedural-vegetation",
+    "plants",
+    "botanical",
+    "generative-art",
+    "typescript",
+    "vite",
+    "shaders"
+  ],
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @botanical-tree/studio",
+    "build": "npm run build -w @botanical-tree/core && npm run build -w @botanical-tree/studio",
+    "build:singlefile": "npm run build -w @botanical-tree/core && npm run build:singlefile -w @botanical-tree/studio",
+    "preview": "npm run preview -w @botanical-tree/studio",
+    "typecheck": "npm run typecheck -w @botanical-tree/core && npm run typecheck -w @botanical-tree/studio",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "textures": "node scripts/build-textures.mjs",
+    "build:ktx2": "node scripts/build-ktx2.mjs",
+    "screenshots": "node scripts/capture-docs.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/three": "0.160.0",
+    "sharp": "^0.35.6",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8",
+    "vite-plugin-singlefile": "^2.3.4",
+    "vitest": "^3.2.4"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

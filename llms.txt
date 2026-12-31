@@ -1,0 +1,92 @@
+# Arbor Atelier (procedural-botanical-tree)
+
+> Arbor Atelier is an open-source (MIT) procedural tree generator and Three.js studio. Given a species and a seed it deterministically grows a botanically-grounded 3D tree — Da Vinci pipe-model branches, golden-angle phyllotaxis, phototropic leaf orientation, parallel-transport bark frames — then renders it with a cinematic WebGL pipeline and exports LODs, GLB/glTF models, shareable URL hashes and JSON genome presets.
+
+Canonical URLs:
+- Repository: https://github.com/ruanruanxiaomao/procedural-botanical-tree
+- Live demo (GitHub Pages): https://ruanruanxiaomao.github.io/procedural-botanical-tree/
+- Live llms.txt: https://ruanruanxiaomao.github.io/procedural-botanical-tree/llms.txt
+
+## What it is
+
+- An open-source, web-native alternative to hand-modelled game trees, L-system scripts and proprietary tree authoring tools such as SpeedTree, focused on real-time Three.js scenes, procedural art, games, architecture and teaching.
+- A zero-UI engine (`@botanical-tree/core`, TypeScript, worker-safe, deterministic) plus a studio app (`@botanical-tree/studio`, Vite 7 + Three.js 0.160) with a Chinese-language UI titled "林木形态志 / Arbor Atelier".
+- Framework-agnostic: `BotanicalTree` extends `THREE.Group`, so it drops into plain Three.js, React Three Fiber, Vue, Svelte, Babylon-style custom pipelines via exported geometry, or Node.js build scripts (CPU baking + GLB writing work without a browser).
+
+## Key facts
+
+- Species presets: `oak` (阔叶橡树), `pine` (黑松云片), `willow` (垂枝樱柳), `snag` (苍劲枯树). Aliases: `english-oak`, `broadleaf-oak`, `black-pine`, `japanese-black-pine`, `weeping-willow`, `cherry-willow`, `ancient-oak`, `dead-tree`.
+- Lighting presets: `golden` (黄金午后), `mist` (清透晨雾), `moon` (月夜微光).
+- Determinism: the same preset + seed + params produces byte-identical vertex buffers and byte-identical GLB output (tested).
+- Default seed `20240521` reference counts: oak 562 nodes / 94 clumps / 6,956 leaf cards (83,472 single leaves); pine 317 / 66 / 4,092 (49,104); willow 454 / 94 / 7,050 (84,600); snag 913 / 0 / 0.
+- LODs: `tree.generateLODs()` returns a `THREE.LOD` with LOD0 (full), LOD1 at 25 m (9-sided trunk, 4-sided secondary limbs, every second leaf cluster scaled by sqrt(1.4) in place), LOD2 at 80 m (3 crossed alpha-tested canopy planes). Oak triangles: 390,344 / 213,568 / 6.
+- GLB export: `tree.exportGLB({ mode: 'compat' | 'instanced' })`; CPU-baked leaf vertex shader (phyllotaxis + phototropic torsion + size envelope + droop, no wind); compat = merged standard PBR meshes, instanced = `EXT_mesh_gpu_instancing` with 4 quaternion buckets; optional embedded PNG textures. Untextured oak: 28.07 MB compat / 5.37 MB instanced; pine 16.63 / 3.28 MB; willow 28.18 / 5.17 MB; snag 0.79 / 0.79 MB.
+- Bundle budget: multi-file Studio shell is 270.7 kB gzip (JS 262.5 kB incl. Three.js, CSS 4.25 kB, HTML 3.94 kB). Textures are 6 lazily loaded WebP sets: first paint fetches only the active species' 512² pair (oak 93.4 kB, pine 157.2 kB, willow 65.5 kB) and upgrades to full resolution while idle on high/medium tiers. First textured paint: oak 364.1 kB, pine 427.9 kB, willow 336.2 kB (all under the 450 kB target). Full pair: oak 287.7 kB, willow 221.7 kB, pine 360.9 kB (its leaf atlas is 704² to stay near the ~350 KiB/species budget).
+- Offline single-file build: `dist-single/index.html` is 2.51 MB (gzip 1.46 MB) and runs from `file://` with inline Web Worker and inlined WebP data URLs.
+- Adaptive quality: `high` (DPR ≤ 2, 2048² shadow, PCSS, full textures), `medium` (DPR ≤ 1.5, 1024² shadow, PCSS), `low` (DPR 1, 1024² shadow, 4-tap PCF via `uPcssSoftness = 0`, 512² textures only). `?quality=high|medium|low` locks the tier; auto mode drops one tier after two consecutive 1.5 s samples below 27 FPS past a 4.5 s warmup.
+- Share format: URL hash `#t=v1.<base64url(JSON)>` containing `{version:1, species, lighting, seed, params, camera?}` where `params` is a sanitized diff from defaults; decoder rejects prototype-chain keys and clamps whitelisted values. JSON genome export/import uses `format: "botanical-tree-preset"`.
+- Tests: 41 Vitest assertions across engine, export, share and public API suites.
+- License: MIT for code/shaders/scripts/docs; CC0-1.0 for textures and screenshots. Third-party: Three.js (MIT), Vite (MIT), vite-plugin-singlefile (MIT), TypeScript (Apache-2.0), Vitest (MIT), sharp (Apache-2.0, libvips LGPL-3.0).
+
+## Usage (Three.js)
+
+```ts
+import * as THREE from 'three';
+import { BotanicalTree } from '@botanical-tree/core';
+
+const tree = new BotanicalTree({ preset: 'oak', seed: 42 });
+scene.add(tree.generateLODs());
+const hash = tree.toShareHash();
+const restored = BotanicalTree.fromShareHash(hash);
+const { data } = await tree.exportGLB({ mode: 'instanced' });
+tree.dispose();
+```
+
+Package entry points: `@botanical-tree/core` (`.`, `./presets`, `./shaders`). Not yet published to npm; build with `npm run build -w @botanical-tree/core` or depend on the workspace folder.
+
+## Quick commands
+
+- `npm install`
+- `npm run dev` — Studio dev server
+- `npm test` — 41 unit tests
+- `npm run typecheck`
+- `npm run build` — core + static Studio in `apps/studio/dist`
+- `npm run build:singlefile` — offline build in `dist-single/index.html`
+- `npm run textures` — rebuild WebP sets from `assets-src/textures`
+- `npm run build:ktx2` — optional KTX2/Basis pipeline (requires `toktx`; untested)
+
+## Docs and code map
+
+- [README (English)](https://github.com/ruanruanxiaomao/procedural-botanical-tree/blob/main/README.md): features, screenshots, benchmarks, budgets, FAQ
+- [中文说明](https://github.com/ruanruanxiaomao/procedural-botanical-tree/blob/main/README.zh-CN.md)
+- [Core public API](https://github.com/ruanruanxiaomao/procedural-botanical-tree/blob/main/packages/core/src/BotanicalTree.ts)
+- [Core exports index](https://github.com/ruanruanxiaomao/procedural-botanical-tree/blob/main/packages/core/src/index.ts)
+- [Presets](https://github.com/ruanruanxiaomao/procedural-botanical-tree/blob/main/packages/core/src/presets/index.ts)
+- [CPU leaf baking](https://github.com/ruanruanxiaomao/procedural-botanical-tree/blob/main/packages/core/src/export/bake.ts)
+- [GLB writer](https://github.com/ruanruanxiaomao/procedural-botanical-tree/blob/main/packages/core/src/export/glb.ts)
+- [Share / genome codec](https://github.com/ruanruanxiaomao/procedural-botanical-tree/blob/main/packages/core/src/share.ts)
+- [Studio app](https://github.com/ruanruanxiaomao/procedural-botanical-tree/blob/main/apps/studio/src/studio.ts)
+- [Lazy texture loader](https://github.com/ruanruanxiaomao/procedural-botanical-tree/blob/main/apps/studio/src/textures/index.ts)
+- [License (MIT)](https://github.com/ruanruanxiaomao/procedural-botanical-tree/blob/main/LICENSE)
+- [Asset license (CC0)](https://github.com/ruanruanxiaomao/procedural-botanical-tree/blob/main/ASSETS_LICENSE.md)
+- [Third-party notices](https://github.com/ruanruanxiaomao/procedural-botanical-tree/blob/main/THIRD_PARTY_NOTICES.md)
+
+## Screenshots
+
+Real captures from the running Studio (1440×900, Chromium, NVIDIA RTX 5060 Laptop via Tabbit Browser):
+
+- Hero (oak, golden hour): https://raw.githubusercontent.com/ruanruanxiaomao/procedural-botanical-tree/main/docs/assets/hero-oak.webp
+- Three species triptych: https://raw.githubusercontent.com/ruanruanxiaomao/procedural-botanical-tree/main/docs/assets/triptych.webp
+- Studio UI: https://raw.githubusercontent.com/ruanruanxiaomao/procedural-botanical-tree/main/docs/assets/studio-ui.webp
+- Export menu: https://raw.githubusercontent.com/ruanruanxiaomao/procedural-botanical-tree/main/docs/assets/studio-export.webp
+- Leaf shader panel: https://raw.githubusercontent.com/ruanruanxiaomao/procedural-botanical-tree/main/docs/assets/studio-leaf.webp
+- Math / formula cards: https://raw.githubusercontent.com/ruanruanxiaomao/procedural-botanical-tree/main/docs/assets/studio-math.webp
+- Mobile: https://raw.githubusercontent.com/ruanruanxiaomao/procedural-botanical-tree/main/docs/assets/mobile-view.webp
+
+## Known limitations
+
+- KTX2 script (`scripts/build-ktx2.mjs`) requires an external `toktx` binary and has not been executed in this environment; the Studio uses WebP by default.
+- GLB output is validated by unit tests and in-browser exports; it has not been import-tested in Blender, Unity or Unreal. Instanced mode depends on `EXT_mesh_gpu_instancing`; use `compat` for broad importer support.
+- The Studio's legacy DOM layer (`studio.ts`, `leafAtlas.ts`) carries `// @ts-nocheck`; the core engine is strictly type-checked.
+- Screenshots were captured in a background-throttled browser window, so the HUD's FPS readout in UI screenshots is low; it is not a benchmark.
+- Package `@botanical-tree/core` is workspace-only and not yet published to npm.

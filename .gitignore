@@ -1,0 +1,26 @@
+# dependencies
+node_modules/
+
+# build output
+packages/core/dist/
+apps/studio/dist/
+dist-single/
+apps/studio/public/textures-ktx2/
+
+# test / tooling caches
+coverage/
+.vitest/
+*.tsbuildinfo
+.vite/
+
+# local screenshots / captures
+docs/captures/
+*.log
+npm-debug.log*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json

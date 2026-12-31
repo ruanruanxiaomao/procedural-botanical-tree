@@ -1,0 +1,26 @@
+# Arbor Atelier (林木形态志)
+
+> Open-source (MIT) procedural tree generator and Three.js studio. Grow deterministic, botanically-grounded 3D trees in the browser and export LODs, GLB/glTF, shareable URL hashes and JSON genomes.
+
+- Live demo: https://ruanruanxiaomao.github.io/procedural-botanical-tree/
+- Source code: https://github.com/ruanruanxiaomao/procedural-botanical-tree
+- Full llms.txt: https://github.com/ruanruanxiaomao/procedural-botanical-tree/blob/main/llms.txt
+- English README: https://github.com/ruanruanxiaomao/procedural-botanical-tree/blob/main/README.md
+- 中文说明: https://github.com/ruanruanxiaomao/procedural-botanical-tree/blob/main/README.zh-CN.md
+
+## What is this page?
+
+An interactive studio for `@botanical-tree/core`: choose a species (`oak`, `pine`, `willow`, `snag`) and lighting (`golden`, `mist`, `moon`), tune botanical and rendering parameters, share the exact tree via URL hash, and export GLB, PNG or `.preset.json`.
+
+URL parameters:
+- `?quality=high|medium|low` locks the quality tier (DPR, shadow map size, PCSS vs PCF, texture resolution).
+- `?debug` exposes `window.__studio` with `inspect()`, `selectSpecies()`, `selectLightingPreset()`, `camera`, `controls`, `renderer`, `uniforms` and more.
+
+## Stack
+
+- Three.js 0.160 WebGL 2, custom GLSL (phyllotaxis/phototropism leaf shader, bark parallax, PCSS soft shadows, cloud gobo, AgX tone mapping, atmosphere fog, wind), Vite 7, TypeScript core, Vitest tests (41 assertions).
+- Textures: six CC0 WebP sets loaded on demand (512² fast pair first, full-resolution upgrade on idle); procedural fallback when textures are unavailable.
+
+## License
+
+Code MIT; textures and screenshots CC0-1.0. Three.js and other dependencies keep their own licenses (see THIRD_PARTY_NOTICES.md in the repository).

@@ -1,0 +1,64 @@
+{
+  "name": "@botanical-tree/core",
+  "version": "1.0.0",
+  "description": "Zero-UI procedural tree engine for Three.js: Da Vinci pipe model, golden-angle phyllotaxis, 3 LODs, CPU leaf baking and deterministic GLB/glTF export.",
+  "license": "MIT",
+  "author": "ruanruanxiaomao",
+  "homepage": "https://ruanruanxiaomao.github.io/procedural-botanical-tree/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ruanruanxiaomao/procedural-botanical-tree.git",
+    "directory": "packages/core"
+  },
+  "bugs": {
+    "url": "https://github.com/ruanruanxiaomao/procedural-botanical-tree/issues"
+  },
+  "keywords": [
+    "procedural-tree",
+    "tree-generator",
+    "threejs",
+    "glb",
+    "gltf",
+    "gltf-export",
+    "lod",
+    "procedural-generation",
+    "botanical",
+    "deterministic",
+    "web-worker",
+    "typescript"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./presets": {
+      "types": "./dist/presets/index.d.ts",
+      "import": "./dist/presets/index.js"
+    },
+    "./shaders": {
+      "types": "./dist/shaders/index.d.ts",
+      "import": "./dist/shaders/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "dev": "tsc -p tsconfig.build.json --watch"
+  },
+  "peerDependencies": {
+    "three": ">=0.160.0"
+  },
+  "devDependencies": {
+    "@types/three": "0.160.0",
+    "three": "0.160.0"
+  }
+}
